@@ -3,6 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { logoutAction } from '@/app/logout/actions';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -38,6 +39,15 @@ export default function NavLinks() {
             </Link>
           );
         })}
+
+        <form action={logoutAction} className="ml-auto">
+          <button
+            type="submit"
+            className="text-sm font-medium text-red-700 hover:text-red-900"
+          >
+            Sign Out
+          </button>
+        </form>
       </div>
     </nav>
   );

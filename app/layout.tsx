@@ -16,8 +16,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
-  description: "Plan and review sacrament meeting programs.",
+  metadataBase: new URL("https://vercel.com/wdd8/sacrament-meetings/deployments"),
+  title: {
+    default: "Sacrament Meeting Planner",
+    template: "%s | Sacrament Meeting Planner",
+  },
+  description:
+    "Plan, organize, and review sacrament meeting programs for your ward.",
+  openGraph: {
+    title: "Sacrament Meeting Planner",
+    description:
+      "Plan, organize, and review sacrament meeting programs for your ward.",
+    siteName: "Sacrament Meeting Planner",
+    type: "website",
+    images: [
+      {
+        url: "/temple-hero.jpg",
+        alt: "Sacrament Meeting Planner",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
